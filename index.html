@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celda Fácil · Plantillas Excel que trabajan por ti</title>
+<meta name="description" content="Plantillas Excel para tu negocio y tus finanzas: escandallos para hostelería, presupuesto anual y más. Versiones gratis y PRO.">
+<meta property="og:title" content="Celda Fácil · Plantillas Excel">
+<meta property="og:description" content="Plantillas Excel que trabajan por ti. Gratis y PRO.">
+<meta property="og:image" content="https://celda-facil.github.io/img/escandallos.jpg">
+<link rel="icon" href="img/favicon.png">
+<style>
+  :root{--verde:#1F6F5C;--mostaza:#E08E2B;--crema:#F7F3EA;--tinta:#1E2A2E;--gris:#5f6b6e}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--crema);color:var(--tinta);line-height:1.45}
+  a{color:inherit}
+  header{background:var(--verde);color:#fff;padding:28px 20px 36px;text-align:center}
+  header img{width:84px;height:84px;border-radius:50%;border:3px solid rgba(255,255,255,.25)}
+  header h1{font-size:30px;margin-top:10px;letter-spacing:-.5px}
+  header p{opacity:.9;margin-top:4px}
+  .tabs{display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+  .tabs a{background:rgba(255,255,255,.14);padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px}
+  main{max-width:1040px;margin:0 auto;padding:24px 16px 48px}
+  h2{font-size:22px;margin:22px 4px 12px}
+  h2 small{display:block;font-size:14px;font-weight:500;color:var(--gris);margin-top:2px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+  .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.07);display:flex;flex-direction:column}
+  .card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+  .body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .tag{align-self:flex-start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#E2EFDA;color:var(--verde)}
+  .tag.pro{background:#FCE4D6;color:#9a4f0d}
+  .card h3{font-size:19px}
+  .card p{color:var(--gris);font-size:15px}
+  .precio{font-weight:800;font-size:20px;color:var(--verde)}
+  .btns{display:flex;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+  .btn{flex:1;text-align:center;text-decoration:none;font-weight:700;padding:12px;border-radius:10px;font-size:15px;min-width:130px}
+  .btn.buy{background:var(--mostaza);color:#fff}
+  .btn.free{background:#fff;color:var(--verde);border:2px solid var(--verde)}
+  .btn.off{background:#eee;color:#999;pointer-events:none}
+  .codigo{background:var(--verde);color:#fff;border-radius:16px;padding:18px;margin-top:28px;text-align:center}
+  .codigo b{color:#FFE3B8}
+  footer{text-align:center;color:var(--gris);font-size:13px;padding:24px 16px 40px}
+</style>
+</head>
+<body>
+<header>
+  <img src="img/logo.png" alt="Celda Fácil">
+  <h1>Celda Fácil</h1>
+  <p>Plantillas Excel que trabajan por ti</p>
+  <nav class="tabs"><a href="#pro">⭐ PRO</a><a href="#gratis">🎁 Gratis</a><a href="https://www.tiktok.com/@celda.facil">TikTok</a></nav>
+</header>
+
+<main>
+  <h2 id="pro">Plantillas PRO<small>Completas, sin macros, para Excel, Mac y Google Sheets. Descarga al momento.</small></h2>
+  <div class="grid" id="lista-pro"></div>
+
+  <h2 id="gratis">Plantillas gratis<small>Pruébalas sin pagar nada. Las versiones Lite llevan dentro un código de descuento para la PRO.</small></h2>
+  <div class="grid" id="lista-gratis"></div>
+
+  <div class="codigo">¿Vienes de una plantilla gratis? Usa el código <b>LITE20</b> al pagar y tienes un 20 % de descuento en la PRO.</div>
+</main>
+
+<footer>Celda Fácil · plantillas que trabajan por ti<br>Pagos seguros con Hotmart · Garantía de 15 días</footer>
+
+<script>
+/* ====== CATÁLOGO: para añadir una plantilla, copia un bloque y cambia los datos ====== */
+const DESCARGA = f => "descargas/" + f;
+
+const PRO = [
+  { nombre: "Escandallos PRO", img: "img/escandallos.jpg", precio: "29 €",
+    texto: "Coste real de cada plato, food cost, alérgenos, ingeniería de menú, avisos de proveedores y simulador. Para bares y restaurantes.",
+    comprar: "https://celda-facil-plantillas.hotmart.host/escandallos-pro",
+    gratis: DESCARGA("Celda-Facil-Escandallos-Lite.xlsx") },
+  { nombre: "Presupuesto Anual PRO", img: "img/presupuesto.jpg", precio: "19,90 €",
+    texto: "Ingresos y gastos, 50/30/20 automático, gastos hormiga, metas de ahorro y plan para salir de deudas.",
+    comprar: "", /* pon aquí el enlace de Hotmart cuando esté a la venta */
+    gratis: DESCARGA("Celda-Facil-Presupuesto-Lite.xlsx") },
+];
+
+const GRATIS = [
+  { nombre: "Escandallos Lite", img: "img/escandallos.jpg", texto: "Coste, food cost y precio mínimo de hasta 10 platos.", link: DESCARGA("Celda-Facil-Escandallos-Lite.xlsx") },
+  { nombre: "Presupuesto Lite", img: "img/presupuesto.jpg", texto: "Apunta tus gastos y mira cada mes si cumples tu presupuesto.", link: DESCARGA("Celda-Facil-Presupuesto-Lite.xlsx") },
+  { nombre: "Cenas de Navidad", img: "img/cenas.jpg", texto: "Quién debe a quién en las cenas familiares y el margen de una cena de empresa.", link: DESCARGA("Celda-Facil-Cenas-de-Navidad.xlsx") },
+  { nombre: "Reto 52 semanas", img: "img/reto.jpg", texto: "El reto de ahorro semana a semana, normal, inverso o con cantidad fija.", link: DESCARGA("Celda-Facil-Reto-52-semanas.xlsx") },
+];
+/* ===================================================================================== */
+
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+document.getElementById("lista-pro").innerHTML = PRO.map(p => `
+  <article class="card"><img src="${p.img}" alt="${esc(p.nombre)}" loading="lazy">
+    <div class="body"><span class="tag pro">PRO</span><h3>${esc(p.nombre)}</h3><p>${esc(p.texto)}</p>
+      <div class="precio">${esc(p.precio)}</div>
+      <div class="btns">
+        ${p.comprar ? `<a class="btn buy" href="${p.comprar}">Comprar</a>` : `<span class="btn off">Muy pronto</span>`}
+        ${p.gratis ? `<a class="btn free" href="${p.gratis}">Probar gratis</a>` : ""}
+      </div></div></article>`).join("");
+document.getElementById("lista-gratis").innerHTML = GRATIS.map(p => `
+  <article class="card"><img src="${p.img}" alt="${esc(p.nombre)}" loading="lazy">
+    <div class="body"><span class="tag">GRATIS</span><h3>${esc(p.nombre)}</h3><p>${esc(p.texto)}</p>
+      <div class="btns"><a class="btn free" href="${p.link}" download>Descargar gratis</a></div></div></article>`).join("");
+</script>
+</body>
+</html>
